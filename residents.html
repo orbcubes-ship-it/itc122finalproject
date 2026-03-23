@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cattuccino Lounge - Resident Cats</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="res.css">
+    
+</head>
+<body>
+
+    <a href="index.html" class="back-button" title="Go Back">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+        </svg>
+    </a>
+
+    <div class="banner-container">
+        <h1 class="banner-text">Cattuccino</h1>
+        <img src="download (2) 1.png" alt="Cafe Cat" class="banner-img">
+        <h1 class="banner-text">Lounge</h1>
+    </div>
+
+    <div class="cats-content">
+        <h2 class="section-title">Meet our adorable cats</h2>
+
+        <div class="cats-grid">
+            <div class="cat-card">
+                <div class="cat-img-wrapper">
+                    <img src="tux.png">
+                </div>
+                <div class="cat-info">
+                    <h3 class="cat-name">Mr. Tuxedo</h3>
+                    <p class="cat-bio">The lounge's official nap champion. Mr. Tuxedo loves to drape over your lap while you sip your cappuccino.</p>
+                    <div class="personality-badge">
+                        <span>#cuddly</span>
+                        <span>#fluffycloud</span>
+                        <span>#purr-machine</span>
+                    </div>
+                    <div class="fun-fact"><i class="fa-regular fa-face-smile"></i> Fun fact: Goes limp like a plush toy when picked up.</div>
+                </div>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-img-wrapper">
+                    <img src="george.png">
+                </div>
+                <div class="cat-info">
+                    <h3 class="cat-name">George</h3>
+                    <p class="cat-bio">Energetic and adventurous, George will climb cat trees and occasionally "help" you with your pastry.</p>
+                    <div class="personality-badge">
+                        <span>#playful</span>
+                        <span>#zoomies</span>
+                        <span>#curious</span>
+                    </div>
+                    <div class="fun-fact"><i class="fa-regular fa-face-smile"></i> Fun fact: Loves chasing laser pointers & stealing straws.</div>
+                </div>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-img-wrapper">
+                    <img src="queso.png">
+                </div>
+                <div class="cat-info">
+                    <h3 class="cat-name">Queso</h3>
+                    <p class="cat-bio">Sweet, gentle and always found near the coffee corner. Queso gives the warmest head bumps.</p>
+                    <div class="personality-badge">
+                        <span>#chill</span>
+                        <span>#foodie</span>
+                        <span>#gentleman</span>
+                    </div>
+                    <div class="fun-fact"><i class="fa-regular fa-face-smile"></i> Fun fact: Loves sniffing coffee beans but never tries to drink.</div>
+                </div>
+            </div>
+
+    <script>
+        (function() {
+            const cards = document.querySelectorAll('.cat-card');
+            const tagline = document.querySelector('.tagline-box');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2, rootMargin: "0px 0px -10px 0px" });
+            
+            cards.forEach((card, idx) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                setTimeout(() => {
+                    observer.observe(card);
+                }, idx * 80);
+            });
+            
+            if (tagline) {
+                tagline.style.opacity = '0';
+                tagline.style.transform = 'translateY(15px)';
+                tagline.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(tagline);
+            }
+            
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    cards.forEach(card => {
+                        const rect = card.getBoundingClientRect();
+                        if (rect.top < window.innerHeight - 80) {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }
+                    });
+                    if (tagline && tagline.getBoundingClientRect().top < window.innerHeight - 80) {
+                        tagline.style.opacity = '1';
+                        tagline.style.transform = 'translateY(0)';
+                    }
+                }, 150);
+            });
+        })();
+    </script>
+
+</body>
+</html>

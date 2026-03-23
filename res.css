@@ -1,0 +1,249 @@
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), 
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .banner-container {
+            width: 95%;
+            max-width: 1000px;
+            height: auto;
+            min-height: 180px;
+            margin: 20px auto;
+            background: linear-gradient(to right, #f8b9b9, #e08383);
+            border: 3px solid #ffd1dc;
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .banner-text {
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Serif', 'Times New Roman';
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+            margin: 0 10px;
+            white-space: nowrap;
+        }
+
+        .banner-img {
+            height: 150px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        .back-button {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #600000;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            background: #ffebeb;
+        }
+
+        .cats-content {
+            width: 90%;
+            max-width: 1100px;
+            background: white;
+            padding: 40px;
+            border-radius: 40px;
+            margin: 20px 0 60px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            text-align: center;
+            color: #600000;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-family: 'Segoe UI', serif;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #b97a7a;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            border-bottom: 2px dashed #ffcece;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 10px;
+        }
+
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+        }
+
+        .cat-card {
+            background: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid #ffefef;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+            border-color: #ffc0c0;
+        }
+
+        .cat-img-wrapper {
+            height: 260px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #ffe6e6, #ffcece);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat-card:hover .cat-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .cat-info {
+            padding: 22px 20px 25px;
+            text-align: center;
+        }
+
+        .cat-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #600000;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .cat-breed {
+            display: inline-block;
+            background: #fceaea;
+            color: #a75555;
+            font-size: 0.75rem;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .cat-bio {
+            font-size: 0.9rem;
+            color: #5a5a5a;
+            line-height: 1.5;
+            margin: 12px 0;
+            padding: 0 5px;
+        }
+
+        .personality-badge {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 15px 0 10px;
+        }
+
+        .personality-badge span {
+            background: #fff5f0;
+            color: #b46b6b;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 25px;
+            transition: all 0.2s;
+        }
+
+        .cat-card:hover .personality-badge span {
+            background: #ffe0e0;
+            color: #8b3a3a;
+        }
+
+        .fun-fact {
+            font-size: 0.75rem;
+            color: #b77e7e;
+            margin-top: 12px;
+            border-top: 1px solid #ffdfdf;
+            padding-top: 12px;
+            font-style: italic;
+        }
+
+        .fun-fact i {
+            color: #e08383;
+            margin-right: 6px;
+        }
+
+        .tagline-box {
+            margin-top: 45px;
+            padding: 18px;
+            background: linear-gradient(to right, #ffbaba, #ff8e8e);
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 142, 142, 0.3);
+        }
+
+        .tagline-box i {
+            margin: 0 6px;
+        }
+
+        @media (max-width: 700px) {
+            .cats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .banner-text {
+                font-size: 2rem;
+                white-space: nowrap;
+            }
+            .banner-img {
+                height: 100px;
+            }
+            .cats-content {
+                padding: 25px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
